@@ -119,7 +119,7 @@ export default function AiInsights({ issues, verifications }: { issues: any[], v
             AI Decision Support Engine
           </CardTitle>
           <CardDescription className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono uppercase text-[#888888]">
-            <span>Generated: {generatedAt ? new Date(generatedAt).toLocaleTimeString() : 'Standby Cache'}</span>
+            <span suppressHydrationWarning>Generated: {generatedAt ? new Date(generatedAt).toLocaleTimeString() : 'Standby Cache'}</span>
             <span className="text-[#444444]">•</span>
             <span className="text-white/80">Data Version: {dataVersion}</span>
             <span className="text-[#444444]">•</span>

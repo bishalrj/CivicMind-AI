@@ -48,9 +48,17 @@ function IssueThumbnail({ src }: { src?: string }) {
 
 export default function DashboardTabs({ issues }: { issues: any[] }) {
   const [activeTab, setActiveTab] = useState('all');
+  const [mounted, setMounted] = useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const timeAgo = (dateString: string) => {
     try {
+      if (!mounted) {
+        return dateString ? dateString.slice(0, 10) : '';
+      }
       const date = new Date(dateString);
       return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
     } catch {
@@ -102,9 +110,9 @@ export default function DashboardTabs({ issues }: { issues: any[] }) {
                 <span className="text-[10px] ml-1 bg-muted/50 px-1 rounded">({Number(issue.latitude).toFixed(4)}, {Number(issue.longitude).toFixed(4)})</span>
               )}
             </span>
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-1" suppressHydrationWarning>
               <Clock className="h-3 w-3" />
-              {timeAgo(issue.created_at)}
+              <span suppressHydrationWarning>{timeAgo(issue.created_at)}</span>
             </span>
           </div>
           <Button variant="ghost" size="sm" className="h-8 px-2 group-hover:bg-primary/10 group-hover:text-primary" render={<Link href={`/issue/${issue.id}`} />}>
